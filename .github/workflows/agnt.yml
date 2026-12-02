@@ -1,0 +1,26 @@
+name: agnt
+on:
+  push:
+    paths: ["tools/agnt/**", ".github/workflows/agnt.yml"]
+  pull_request:
+    paths: ["tools/agnt/**", ".github/workflows/agnt.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.14"]
+    defaults:
+      run:
+        working-directory: tools/agnt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+          cache-dependency-glob: tools/agnt/uv.lock
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
