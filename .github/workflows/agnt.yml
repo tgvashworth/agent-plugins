@@ -23,4 +23,13 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      - name: Install Worktrunk
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLo worktrunk.tar.xz https://github.com/max-sixty/worktrunk/releases/download/v0.69.2/worktrunk-x86_64-unknown-linux-musl.tar.xz
+          echo 'f63910c119ed419238eb6b060c3a513bd8731994deeb31eda4f42e84d86d0a0a  worktrunk.tar.xz' | sha256sum --check
+          mkdir worktrunk
+          tar -xf worktrunk.tar.xz -C worktrunk
+          dirname "$(find "$PWD/worktrunk" -type f -name wt -print -quit)" >> "$GITHUB_PATH"
+      - run: wt --version
       - run: uv run pytest
