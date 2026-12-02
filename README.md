@@ -1,7 +1,7 @@
 # Agent plugins
 
 Reusable Agent Skills packaged as plugins for
-[Claude Code](https://docs.anthropic.com/en/docs/claude-code) and Codex.
+[Claude Code](https://docs.anthropic.com/en/docs/claude-code), Codex, and Devin.
 
 ## Installation
 
@@ -29,6 +29,17 @@ codex plugin marketplace add tgvashworth/agent-plugins
 Start Codex, run `/plugins`, and install `u`, `playbook-dev`, or both.
 Start a new session after installation. Request a skill in plain English or
 select one with `$`, for example `$commit-push-pr` or `$playbook-wizard`.
+
+### Devin
+
+In **Customize → Plugins → Add plugin → From repository**, enter
+`tgvashworth/agent-plugins` to add the marketplace. Both plugins are optional.
+To install either one directly from the CLI, run its command below.
+
+```bash
+devin plugins install 'tgvashworth/agent-plugins#utils'
+devin plugins install 'tgvashworth/agent-plugins#playbook-dev'
+```
 
 ### Other Agent Skills hosts
 

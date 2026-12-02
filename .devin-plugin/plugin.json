@@ -1,0 +1,16 @@
+{
+  "name": "tgvashworth-agent-plugins",
+  "description": "Optional plugins for developer workflows and playbook authoring",
+  "optionalPlugins": [
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/tgvashworth/agent-plugins.git",
+      "path": "utils"
+    },
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/tgvashworth/agent-plugins.git",
+      "path": "playbook-dev"
+    }
+  ]
+}
