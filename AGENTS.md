@@ -15,6 +15,8 @@ skill as `/<plugin>:<name>`, Codex as `$<name>`. The `.claude-plugin/`,
 - `skills/<name>/{references,scripts,assets}/` — resources owned by a skill;
   `templates/` and `references/` at plugin root are shared package resources.
 - `scripts/validate.py` — repository validation with no third-party packages.
+- `tools/agnt/` — standalone Python task launcher, installed with uv; source,
+  tests, shell integration, and installation instructions live together here.
 
 ## Editing conventions
 
@@ -38,4 +40,6 @@ skill as `/<plugin>:<name>`, Codex as `$<name>`. The `.claude-plugin/`,
 ## Verification
 
 Run `python3 scripts/validate.py` after changing skills, manifests, scripts, or
-marketplace metadata. This repository has no build step.
+marketplace metadata. The plugins have no build step. For launcher changes, run
+`uv sync`, `uv run pytest`, `uv run ruff check .`, and
+`uv run ruff format --check .` from `tools/agnt/`.
