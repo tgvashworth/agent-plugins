@@ -1,107 +1,69 @@
 ---
 name: context
 description: >
-  Get up to speed on a task: inspect the branch, working tree, recent commits,
-  and any ticket, issue, or PR the user points at, then summarise what is being
-  worked on and what to do next. Use when the user invokes /context, switches
-  to a new piece of work, or asks to get oriented or catch up on a branch.
-argument-hint: "[ticket, branch, plan file, or guidance]"
-allowed-tools: "Bash(git:*), Bash(gh:*)"
+  Get up to speed on a task and set the working approach for the session.
+  Inspect the repository, branch, recent commits, and any ticket, issue, PR, or
+  plan the user points at. Summarise the current state and apply the session
+  guidance as work continues. Use when the user invokes /context, starts a
+  session, switches tasks, or asks to get oriented or catch up on a branch.
 ---
 
 # Gather task context
 
-Get up to speed with a task. Often used when switching context to a new piece
-of work. This is read-only: do not change repository or external state, and do
-not switch branches merely to inspect one.
+Read [working agreements](references/working-agreements.md) now. Apply them
+throughout the session, including after a change of task or a context reset.
+Use the user's instructions and the project's conventions to resolve local
+choices. Reopen the relevant guidance if the task changes.
 
-## Understand the intent
+Orientation is read-only. Inspect what is available without switching
+branches or changing files or external state. If the user also asks you to
+act, continue after orientation within that scope.
 
-Before gathering context, identify what the user gave you:
+## Establish the task
 
-- **A ticket or issue reference** (`#123`, `PROJ-123`, a URL): the user is about
-  to plan an implementation. Fetch the ticket details with an available
-  authenticated integration and orient the summary toward next steps.
-- **A branch name** (`feature/auth-refactor`, `1234-auth-refactor`): the user
-  wants to implement on that branch. Check whether it is already the active
-  branch; if not, say so.
-- **A plan or document path**: read it and connect it to the repository state.
-- **Something else or nothing**: fall back to general context gathering from
-  git state.
+Start with what the user supplied.
 
-## Context gathering (run in parallel)
+- **Repository, branch or PR.** Inspect the named target. If it differs from
+  the active checkout or only remote information is available, say which state
+  you inspected. Use the available repository integration for remote context.
+- **Ticket or issue.** Read the request, acceptance criteria and linked
+  material. Check how they relate to the code and branch.
+- **Plan or document.** Read it and reconcile it with the current state.
+- **No specific target.** Orient from the checkout, existing changes and
+  recent work.
 
-- Current branch: `git branch --show-current`
-- Branch status: `git status`
-- Staged changes: `git diff --cached --stat`
-- Unstaged changes: `git diff --stat`
-- Recent commits on branch: `git log --oneline -15`
-- Commits relative to the repository's actual default branch:
-  `git log --oneline <base>..HEAD`
+Gather independent facts together. In a checkout, check the active branch,
+tracking status, staged and unstaged changes, untracked files, recent history,
+and changes against the repository's actual base branch. Read applicable
+repository instructions and the files needed to understand the task. Follow
+relevant references from the branch, commits or user. Mark links or
+associations you cannot verify.
 
-## Process
+## Set the first move
 
-1. **Analyse git state.** What branch is this and what is its purpose? What
-   commits have been made on it? What files are modified, staged or unstaged?
-2. **Extract ticket and issue references** from the branch name, commits, and
-   the user's request: `#123` or `GH-123` (GitHub), `PROJ-123` (Jira, Linear),
-   URLs to issues, PRs, or docs. Fetch them with `gh issue view`, `gh pr view`,
-   or the relevant integration. If a reference cannot be verified, label the
-   association as tentative.
-3. **Read significant files.** Files changed in recent commits
-   (`git diff --name-only <base>..HEAD`) and files currently staged or
-   modified. Read the small set needed to understand intent; do not inventory
-   the repository.
-4. **Apply the user's guidance.** Focus on the areas they named, answer the
-   questions they asked, and prioritise accordingly.
-5. **Clarify only if needed.** Ask the user a question when the branch purpose
-   is unclear, several unrelated changes are present, or the broader goal is
-   needed to say anything useful. Otherwise do not end with a question.
+Lead with what the user is trying to accomplish and the current state that
+matters. Call out relevant changes, constraints, open decisions, and the next
+useful step. Separate observed facts from your interpretation. Use
+repository-relative paths. Fit the summary to the task rather than filling in
+a fixed report.
 
-## Context window hygiene
+Ask only when the missing answer changes the next move. If you have enough
+scope to act, proceed. For complex work, use the routing below when you begin
+execution.
 
-After gathering context, if a substantial share of the context window is in
-use, suggest the user compact the conversation before starting implementation.
+## Choose a playbook
 
-## Output format
+Read the relevant playbook when you reach that kind of work. Combine them
+where useful and scale the process to the task.
 
-```
-## Current context
-
-**Branch:** [branch-name]
-**Status:** [e.g. "3 commits ahead of main, 2 files staged"]
-
-## What's being worked on
-
-[1-3 sentence summary of the task based on commits and changes]
-
-## Key changes
-
-- [file1.ts]: [what changed and why]
-- [file2.ts]: [what changed and why]
-
-## Related references
-
-- [Any tickets, PRs, or docs found]
-
-## Current state
-
-- [What's done]
-- [What's in progress]
-- [What remains, if discernible]
-
-## Suggested next steps
-
-[e.g. "Plan the implementation", "Continue work on X"]
-
-## Questions
-
-[Any questions for the user, or "Ready to continue work"]
-```
-
-## Notes
-
-- Separate facts from inference.
-- Use repository-relative file references.
-- If on the default branch with no changes, ask the user what they plan to
-  work on.
+| Playbook | Use it when |
+| --- | --- |
+| [Prototype](references/playbooks/prototype.md) | A complex task or feature needs a cheap, disposable proof of what could work. |
+| [Feature](references/playbooks/feature.md) | You need to carry a new behaviour and all its states through implementation. |
+| [Investigation](references/playbooks/investigation.md) | The user wants an evidence-backed explanation or recommendation. |
+| [Bug fix](references/playbooks/bug-fix.md) | A failure needs a reproduction, root-cause fix, and check on the original path. |
+| [Refactoring](references/playbooks/refactoring.md) | You need to simplify structure while preserving the behaviour contract. |
+| [Multi-phase plan](references/playbooks/multi-phase-plan.md) | Dependencies or risk call for ordered, independently verifiable changes. |
+| [Performance](references/playbooks/perf-issue.md) | You need to explain and improve a measured bottleneck. |
+| [Visual parity](references/playbooks/visual-parity.md) | A change must preserve agreed appearance across states and viewports. |
+| [Unattended work](references/playbooks/autonomous-run.md) | The user asks you to keep going or monitor until a checkable outcome. |
