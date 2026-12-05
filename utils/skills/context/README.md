@@ -3,9 +3,10 @@
 Start a session or pick up a task, ticket, branch, pull request, or plan.
 The skill inspects the relevant state without changing files or switching
 branches. It uses a structured report to explain the task, branch, current state, and
-next steps. It also loads guidance and playbooks for the rest of the session.
+next steps. The inline guidance applies throughout the session. Open a
+linked playbook when the work calls for it.
 
-For complex work, the agreements default to a disposable prototype. Bring
+For complex work, the guidance defaults to a disposable prototype. Bring
 meaningful choices about user experience, UI, design system use, or app shape
 to the user before implementing that direction. Carry the full experience
 into implementation and verification.

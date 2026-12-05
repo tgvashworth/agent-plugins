@@ -70,9 +70,9 @@ Say when local changes or the base could not be verified.
    several possible tasks and the answer changes what happens next. A clean
    default branch with no task may need a question about what to pick up.
 
-Load the session guidance and playbooks below before giving the report. If
-gathering context used a substantial share of the context window, suggest
-compacting before implementation and keep the task state available.
+Read the session guidance below before giving the report. If gathering
+context used a substantial share of the context window, suggest compacting
+before implementation and keep the task state available.
 
 ## Output format
 
@@ -191,10 +191,9 @@ Judge review feedback by the code, scope, and evidence.
 
 ### Playbooks
 
-Read the linked playbooks during session setup so their guidance is available
-for later work. Use the relevant steps for the task at hand and revisit the
-playbook when work moves into a new phase. Keep the orientation report
-focused on the task and repository state.
+Use this table to find a playbook when the work calls for one. Open the
+relevant playbook before starting that work and revisit the table when the
+task changes.
 
 | Playbook | Use it when |
 | --- | --- |
