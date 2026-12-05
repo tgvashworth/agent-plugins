@@ -11,8 +11,9 @@ explains its inputs and behaviour.
 
 ### [context](skills/context/README.md)
 
-Get up to speed on a task, ticket, branch, or plan. The agent summarises the repository
-state and suggests next steps.
+Start a session or pick up a task, ticket, branch, or plan. The agent summarises
+the relevant state, applies the session guidance, and refers to playbooks as
+needed.
 
 ### [commit](skills/commit/README.md)
 

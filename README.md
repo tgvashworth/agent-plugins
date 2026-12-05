@@ -63,7 +63,7 @@ Skills for Git, pull requests, writing, and collaboration. Invoke them with
 `/u:<name>` in Claude Code or `$<name>` in Codex.
 See the [utils README](utils/README.md) for details and links to every skill:
 
-- `/u:context` — get up to speed on a task, ticket, or branch
+- `/u:context` — get up to speed and set the working approach for the session
 - `/u:commit` — create a commit with a generated message
 - `/u:commit-push-pr` — commit, push, and open a PR
 - `/u:commit-push-draft` — commit, push, and open a draft PR
