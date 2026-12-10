@@ -11,12 +11,16 @@ This is a Claude Code plugin marketplace repository containing two plugins:
 
 ## Repository Structure
 
-This is a **markdown** codebase with no build step. All plugin functionality is defined in markdown files with YAML frontmatter. Run `python3 scripts/validate.py` after changing skills, manifests, or marketplace metadata.
+Plugin functionality is defined in markdown files with YAML frontmatter and has
+no build step. Run `python3 scripts/validate.py` after changing skills, manifests,
+or marketplace metadata. The standalone Python launcher lives in `tools/agnt/`;
+see its README for installation and verification commands.
 
 ```
 .claude-plugin/marketplace.json   # Claude marketplace registry (lists both plugins)
 .agents/plugins/marketplace.json  # Codex marketplace registry
 scripts/validate.py               # Cross-host packaging validator
+tools/agnt/                       # Python task launcher, tests, zsh integration
 playbook-dev/
   .claude-plugin/plugin.json      # Claude plugin manifest
   .codex-plugin/plugin.json       # Codex plugin manifest (same version)

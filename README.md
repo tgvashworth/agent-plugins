@@ -2,6 +2,8 @@
 
 Reusable Agent Skills packaged as plugins for
 [Claude Code](https://docs.anthropic.com/en/docs/claude-code), Codex, and Devin.
+Also includes [agnt](tools/agnt/README.md), a terminal launcher that prepares a
+Git worktree and starts your configured coding agent.
 
 ## Installation
 
@@ -47,6 +49,40 @@ Each plugin's `skills/` directory contains its reusable workflows.
 Point an Agent Skills-compatible host at that directory and preserve the
 plugin's relative file layout. The workflows avoid host-specific command
 interpolation. Invocation syntax and available tools depend on the host.
+
+### agnt task launcher
+
+Install [uv](https://docs.astral.sh/uv/), Git, and [Worktrunk](https://worktrunk.dev/),
+plus your chosen agent CLI. Codex is the default and also handles task resolution.
+GitHub CLI authentication is needed for PR links.
+
+From a local checkout of this repository:
+
+```sh
+uv tool install --editable ./tools/agnt --python 3.14
+mkdir -p ~/.config/agnt
+# For a new configuration; keep your existing file if you already use agnt.
+cp -n tools/agnt/config.example.toml ~/.config/agnt/config.toml
+```
+
+Set the agent in `~/.config/agnt/config.toml`:
+
+```toml
+agent = ["codex"]
+# Or: agent = ["claude"]
+```
+
+To keep your shell in the worktree after the agent exits, add this to `.zshrc`,
+using your checkout's absolute path:
+
+```sh
+source /path/to/agent-plugins/tools/agnt/agnt.zsh
+```
+
+Open a new shell and run `agnt`, type the task, and press Enter. See the
+[launcher instructions](tools/agnt/README.md) for configuration, keyboard
+shortcuts, repository selection, and upgrades. This command is installed
+separately from the marketplace plugins.
 
 ## Plugins
 
