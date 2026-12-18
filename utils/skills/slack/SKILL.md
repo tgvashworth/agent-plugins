@@ -34,6 +34,9 @@ fall back to copy and say why.
 
 ### Step 2: decide what the message says
 
+Read the [communication guide](../../references/communication.md). Consider
+what the whole channel could infer, even when addressing one person.
+
 Work out from the conversation:
 
 - **What happened** that the recipient needs to know. Usually the outcome of
@@ -75,6 +78,11 @@ not. So:
 - A blank line after every list, or the next paragraph glues onto it.
 - Mentions as `<@U…>` with a real ID from `slack_search_users`.
 
+Before delivery in every mode, run the guide's fresh-reader loop. Check
+that someone skimming on a phone can tell whether they need to act.
+Recheck the final formatting. Avoid single asterisks in tool mode and
+double asterisks in copy mode.
+
 ### Step 4: deliver
 
 **copy:** Your entire reply is the message and nothing else. No code
@@ -95,10 +103,3 @@ tool returns `draft_already_exists`, say so and fall back to copy.
 message link. Do not read it back through the API to check formatting; the
 read-back is lossy. If the user wants to check rendering, the link is the
 check.
-
-### Cold read
-
-Before delivering, read the message once as the recipient, on a phone, with
-no context from this session. Anything that makes them stop and decode gets
-rewritten. Check the dialect one last time: no single asterisks in tool mode,
-no double asterisks in copy mode.

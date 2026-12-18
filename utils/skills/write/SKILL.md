@@ -3,8 +3,8 @@ name: write
 description: >
   Write or improve a substantial document through a structured process: fix the
   goals, outline the key points, map the audience, design the structure, draft
-  it, then run two independent review passes (a cold-read for clarity and a
-  style pass for LLM-isms and British English). Use when the user wants to
+  it, then review style for LLM-isms and British English and test
+  clarity with fresh readers. Use when the user wants to
   write, draft, or improve a document, proposal, doc, RFC, README, announcement,
   design write-up, or report — anything longer-form where structure and audience
   matter. Not for commit messages or short replies.
@@ -98,7 +98,9 @@ Consider which lens applies, as each wants something different:
 - **Public audience** — has low context; wants the high-level impact and key points quickly.
 - **Internal stakeholder** — has some context; wants to know the impact on their area.
 
-Name the audience and lens you are writing for.
+Name the audience and lens you are writing for. Use the
+[communication guide](../../references/communication.md) to check what each
+audience might infer and which Phase 2 points should stay private.
 
 ## Phase 4: Design the structure
 
@@ -148,31 +150,10 @@ Slot the Phase 2 bullets into the Phase 4 structure and write each part:
 
 Produce the full draft. Save it to the agreed destination.
 
-## Phase 6: Review — cold read
+## Phase 6: Review — style and LLM-isms
 
-Hand the draft to an independent worker for a fresh, standalone read when the
-host supports delegation. Otherwise perform a separate cold-read pass yourself.
-Provide the draft and the **audience description only** — not the goals or the
-outline, so the reviewer comes to it as a reader would.
-
-Prompt it with:
-
-> You are reviewing a document as a cold reader: you have the relevant
-> background knowledge but you are coming to this text fresh. Here is who you
-> are: [paste the Phase 3 audience and lens]. Here is the document:
->
-> [paste the draft].
->
-> Focus on this question: how can this improve as a standalone piece, in terms of
-> clarity, simplicity, and utility? Where do you get lost, bored, or confused?
-> What is missing that you need? What could be cut? Return specific, actionable
-> feedback tied to sections or sentences — not general praise.
-
-## Phase 7: Review — style and LLM-isms
-
-Hand the same draft to a second independent worker for a style pass. Launch it
-in parallel with Phase 6 when the host supports that; otherwise perform the
-style pass separately. Give it the draft and the guidelines file.
+Give an independent style editor the draft and guidelines when delegation
+is available and authorised. Otherwise perform the style pass yourself.
 
 Prompt it with:
 
@@ -195,11 +176,18 @@ Prompt it with:
 > Return a list of specific suggestions: quote the offending text and give the
 > replacement, so the top agent can apply each one directly.
 
+Apply useful edits without losing the Phase 1 goal.
+
+## Phase 7: Review — cold read
+
+Run the communication guide's fresh-reader loop on the styled draft.
+Use the Phase 3 audience and lens. Compare each reading against the Phase 1
+goals and the points selected for that audience. Ask where the reader lost
+interest or got confused and which passages they could cut.
+
 ## Phase 8: Implement and wrap up
 
-Apply the feedback from both reviews to the draft. Where the two conflict, or
-where a suggestion fights the goal, use your judgement and note the call. Save
-the final version.
+Save the final version that passed both checks.
 
 Then give the user a short wrap-up:
 

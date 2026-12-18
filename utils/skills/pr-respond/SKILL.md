@@ -39,6 +39,12 @@ For deferred work, follow the shared
 Link the ticket and distinguish an agreed fast follow from a proposal;
 filing a ticket alone does not address or resolve the review thread.
 
+For substantive replies to human reviewers, run the
+[fresh-reader loop](../../references/communication.md) before seeking approval.
+This includes disagreements, explanations of trade-offs and requests to defer
+work. Check what the reviewer will infer is fixed, proposed or still open.
+Skip the loop for bot replies and routine confirmations such as “Fixed in abc1234”.
+
 Present the categorisation as a table and **wait for user approval** before posting anything.
 
 ## Phase 3: Post replies and resolve threads

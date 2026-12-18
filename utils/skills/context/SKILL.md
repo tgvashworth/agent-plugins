@@ -177,6 +177,11 @@ carry forward the goal, current state, decisions, and applicable guidance.
 
 ### Write and deliver in the project's style
 
+When communicating with a person or agent, consider what they already know,
+what they need to know, what they should not know and what they will infer.
+Distinguish context that helps you write from context that belongs in the
+message.
+
 Lead with the result, decision, or question that matters to the reader. Use
 plain English, concrete names, and the evidence behind important claims.
 Keep working notes out of product copy, code comments, and shared history.

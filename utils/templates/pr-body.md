@@ -54,6 +54,11 @@ Read each issue and compare it with the diff before linking it.
 
 Use repository-relative paths for files.
 
+When opening a PR or drafting a new description, run the
+[fresh-reader loop](../references/communication.md) on the finished title
+and body together. Check what reviewers infer about scope, tests actually
+run and issues the change will close. Skip the loop for wording-only edits.
+
 ## Format
 
 Start with one to three summary bullets, then give the test plan as a

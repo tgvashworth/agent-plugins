@@ -74,6 +74,9 @@ is actually called), flag it instead of guessing.
 Delete rather than rewrite when the string says nothing: a comment that
 restates the code, a "successfully" with no fact behind it, a filler sentence.
 
+Read the rewrite from the recipient's perspective. Would they draw the
+intended conclusions? Has shortening the text changed what they might infer?
+
 ## Phase 3: Apply
 
 How to land the change depends on the target:

@@ -7,6 +7,10 @@ In Claude Code, invoke a skill with `/u:<name>`. In Codex, use `$<name>`. You ca
 describe the task in plain English, as in the examples below. Each skill's README
 explains its inputs and behaviour.
 
+The [communication guide](references/communication.md) explains how to
+separate private context from what readers need and test what a fresh
+reader understands after each edit.
+
 ## Skills
 
 ### [context](skills/context/README.md)
