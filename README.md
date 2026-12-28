@@ -78,6 +78,7 @@ See the [utils README](utils/README.md) for details and links to every skill:
 - `/u:tourguide` — understand a change or plan one part at a time
 - `/u:quiz` — check your understanding of a change with questions based on its diff
 - `/u:what` — explain the last message again in plain English
+- `/u:shift-left` — fix a bug and show that a new check fails before the fix and passes afterwards
 - `/u:deslop` — rewrite comments, copy, commit messages, PRs, or tickets in plain English
 - `/u:bg` — run a task in a background agent
 - `/u:slack` — write a Slack message to copy, save as a draft, or send
@@ -112,6 +113,7 @@ Other examples:
 | "Explain this branch to me one part at a time." | `tourguide` |
 | "Check that I understand this change." | `quiz` |
 | "Use the write skill to improve this proposal for the leadership team." | `write` |
+| "Fix this and shift left." | `shift-left` |
 | "Rewrite this README in plain English." | `deslop` |
 
 The examples below use explicit Claude Code commands. In Codex, use `$<name>`

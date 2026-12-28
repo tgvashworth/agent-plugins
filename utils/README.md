@@ -92,6 +92,10 @@ conventions. The agent explains any gaps in your answers.
 Ask for the previous response to be explained again in plain English. Quote a confusing
 phrase or name the part you want clarified.
 
+### [shift-left](skills/shift-left/README.md)
+
+Fix a bug and show that a new check fails before the fix and passes afterwards.
+
 ### [deslop](skills/deslop/README.md)
 
 Rewrite comments, copy, commit messages, PRs, or tickets in plain English. Remove filler
@@ -124,6 +128,7 @@ Other examples:
 | "Explain this branch to me one part at a time." | `tourguide` |
 | "Check that I understand this change." | `quiz` |
 | "Use the write skill to improve this proposal for the leadership team." | `write` |
+| "Fix this and shift left." | `shift-left` |
 | "Rewrite this README in plain English." | `deslop` |
 
 To select a skill explicitly in Claude Code:
