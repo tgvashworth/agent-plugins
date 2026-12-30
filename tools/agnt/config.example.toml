@@ -1,0 +1,21 @@
+agent = ["codex"]
+# Other examples: agent = "claude" or agent = ["claude", "--model", "sonnet"]
+agent_images = "auto"
+# auto: native Codex attachments. For wrappers use "codex"; an agent that reads
+# image paths can use "paths". Other commands reject images unless configured.
+roots = ["~/code"]
+resolver_model = "gpt-6-luna"
+timeout = 180
+
+# Optional authenticated adapter. Substitute {id} in arguments; never use shell syntax.
+# Output: {"verified":true,"identifier":"TEAM-123","title":"…", "description":"…",
+#          "url":"https://linear.app/…", "branchName":null, "prs":[]}
+# linear_command = ["my-linear-reader", "{id}"]
+
+# [repos.my-project]
+# path = "~/code/github.com/my-org/my-project"
+# aliases = ["backend"]
+# description = "API server and authentication"
+
+# [linear_teams]
+# TEAM = "my-project"

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agnt-launcher"
+version = "0.1.0"
+description = "Describe a task, prepare its Git worktree, and start your coding agent."
+requires-python = ">=3.11"
+dependencies = ["prompt-toolkit>=3.0.50,<4", "pillow>=11,<13"]
+
+[project.scripts]
+agnt = "agnt.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agnt"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
